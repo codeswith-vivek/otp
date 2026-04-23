@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure passwordless login with email OTP verification. Sign in using your Gmail address.">
+  <title>Sign In — OTP Auth</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Auth Container -->
+  <main class="auth-container">
+    <div class="auth-card" id="auth-card">
+
+      <!-- ======================== -->
+      <!-- STEP 1: Email Entry     -->
+      <!-- ======================== -->
+      <div id="step-email" class="auth-step active">
+        <div class="auth-header">
+          <div class="auth-logo">🔐</div>
+          <h1>Welcome Back</h1>
+          <p>Sign in with your email address. We'll send you a verification code.</p>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="step-indicator">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+        </div>
+
+        <div class="auth-body">
+          <!-- Alert Message Area -->
+          <div id="email-alert" class="hidden"></div>
+
+          <form id="email-form" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="email-input">Email Address</label>
+              <div class="form-input-wrapper">
+                <input
+                  type="email"
+                  id="email-input"
+                  class="form-input"
+                  placeholder="you@gmail.com"
+                  required
+                  autocomplete="email"
+                  autofocus
+                >
+                <span class="form-input-icon">📧</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="send-otp-btn">
+              <span class="btn-text">Send Verification Code</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-footer">
+          <p class="auth-footer-text">Secure passwordless authentication &bull; No password needed</p>
+        </div>
+      </div>
+
+      <!-- ======================== -->
+      <!-- STEP 2: OTP Verification -->
+      <!-- ======================== -->
+      <div id="step-otp" class="auth-step">
+        <div class="auth-header">
+          <div class="auth-logo">✉️</div>
+          <h1>Check Your Email</h1>
+          <p>We've sent a 6-digit code to your email address.</p>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="step-indicator">
+          <div class="step-dot completed"></div>
+          <div class="step-dot active"></div>
+        </div>
+
+        <div class="auth-body">
+          <!-- Back Button -->
+          <button class="back-btn" id="back-to-email" type="button">
+            ← Change email
+          </button>
+
+          <!-- Display the email being verified -->
+          <div class="email-display">
+            <span class="email-display-text" id="display-email">—</span>
+          </div>
+
+          <!-- Alert Message Area -->
+          <div id="otp-alert" class="hidden"></div>
+
+          <form id="otp-form" autocomplete="off">
+            <!-- 6-digit OTP Input -->
+            <div class="otp-input-group" id="otp-inputs">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="0" aria-label="Digit 1" id="otp-0">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="1" aria-label="Digit 2" id="otp-1">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="2" aria-label="Digit 3" id="otp-2">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="3" aria-label="Digit 4" id="otp-3">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="4" aria-label="Digit 5" id="otp-4">
+              <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" data-index="5" aria-label="Digit 6" id="otp-5">
+            </div>
+
+            <!-- Remember Device -->
+            <div class="checkbox-group">
+              <input type="checkbox" id="remember-device" class="checkbox-input">
+              <label for="remember-device" class="checkbox-label">Remember this device for 30 days</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="verify-otp-btn" disabled>
+              <span class="btn-text">Verify & Sign In</span>
+            </button>
+          </form>
+
+          <!-- Timer & Resend -->
+          <div class="timer-display mt-md">
+            <span id="timer-section">
+              <span class="timer-text">Code expires in </span>
+              <span class="timer-value" id="countdown-timer">5:00</span>
+            </span>
+            <div class="mt-sm">
+              <button class="resend-link" id="resend-btn" disabled>
+                Resend code <span id="resend-cooldown"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-footer">
+          <p class="auth-footer-text">Didn't receive the email? Check your spam folder.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
